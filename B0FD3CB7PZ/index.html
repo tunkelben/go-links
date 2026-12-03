@@ -26,13 +26,25 @@
      either - if WhatsApp's renderer waits for network-idle/onload past
      this delay, it will still follow through. -->
 <script>
+var target = "https://www.amazon.es/dp/B0FD3CB7PZ/?tag=israelisbuysp-21";
+try {
+  var tags = {"fb": "israelisbuyspfb-21", "wa": "israelisbuyspwa-21", "blog": "israelisbuyspblog-21"};
+  var c = new URLSearchParams(location.search).get('c');
+  if (c && Object.prototype.hasOwnProperty.call(tags, c)) {
+    target = target.replace(/tag=[^&]*/, 'tag=' + tags[c]);
+  }
+} catch (e) {}
+document.addEventListener('DOMContentLoaded', function() {
+  var a = document.getElementById('amazon-link');
+  if (a) a.href = target;
+});
 if (!/facebookexternalhit|Facebot|WhatsApp|TelegramBot|Twitterbot|LinkedInBot|Slackbot|Discordbot/i.test(navigator.userAgent || '')) {
-  setTimeout(function() { location.replace("https://www.amazon.es/dp/B0FD3CB7PZ/?tag=israelisbuysp-21"); }, 2000);
+  setTimeout(function() { location.replace(target); }, 2000);
 }
 </script>
 </head>
 <body style="font-family:sans-serif;text-align:center;padding-top:3em">
 <p>מעבירים אתכם לאמזון ספרד...</p>
-<p><a href="https://www.amazon.es/dp/B0FD3CB7PZ/?tag=israelisbuysp-21">לחצו כאן אם לא הועברתם אוטומטית</a></p>
+<p><a id="amazon-link" href="https://www.amazon.es/dp/B0FD3CB7PZ/?tag=israelisbuysp-21">לחצו כאן אם לא הועברתם אוטומטית</a></p>
 </body>
 </html>
